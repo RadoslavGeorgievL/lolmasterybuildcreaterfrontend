@@ -1,0 +1,126 @@
+.surchtextbox-wrapper {
+    padding: 20px;
+  }
+  
+  .surchtextbox-row {
+    display: flex;
+    gap: 0;
+  }
+  
+  .surchtextbox-row .k-textbox {
+    height: 52px;
+    font-size: 18px;
+    padding: 0 14px;
+    border: 1px solid #555;
+    background-color: #2a2a2a;
+    color: #fff;
+    border-radius: 0;
+    box-shadow: none;
+    outline: none;
+  }
+  
+  .surchtextbox-row .k-textbox:first-of-type {
+    border-top-left-radius: 10px;
+    border-bottom-left-radius: 10px;
+  }
+  
+  .surchtextbox-row .k-textbox:last-of-type {
+    border-top-right-radius: 10px;
+    border-bottom-right-radius: 10px;
+  }
+  
+  .surchtextbox-row .k-textbox + .k-textbox {
+    margin-left: -1px;
+  }
+  
+  .surchtextbox-row .k-textbox::placeholder {
+    color: #aaa;
+  }
+.k-input-inner {
+    height: 100%;
+    font-size: 18px;
+    padding: 12px;
+    color: white;
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
+  }
+  
+  .k-input {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    padding: 0;
+    background: transparent;
+  }
+  
+  .k-textbox {
+    height: 52px;
+    font-size: 18px;
+    padding: 0;
+    box-shadow: none;
+  }
+  
+  .k-input-inner::placeholder {
+    color: #999;
+  }
+  .k-input-inner:focus {
+    outline: none !important;
+    box-shadow: none !important;
+  }
+  /* --- your existing Kendo overrides here --- */
+
+.surchtextbox-wrapper {
+  padding: 20px;
+}
+
+.surchtextbox-row {
+  display: flex;
+  gap: 0;
+}
+
+/* … existing k-textbox, k-input-inner, etc. … */
+
+/* --- floating‐label additions --- */
+
+.floating-label {
+  position: relative;
+  flex: 1;              /* so two labels share the row */
+  display: flex;
+  align-items: center;
+}
+
+.floating-label .k-textbox {
+  /* keep your existing look */
+}
+
+/* Hide the built-in placeholder so we can detect empty */
+.floating-label .k-input-inner::placeholder {
+  color: transparent;
+}
+
+/* The floating label text */
+.floating-label > span {
+  position: absolute;
+  left: 14px;           /* same padding as your textbox */
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: #2a2a2a; /* match your bg */
+  padding: 0 4px;
+  color: #aaa;
+  transition: all 0.2s;
+  pointer-events: none;
+  font-size: 18px;
+}
+
+/* Float up when input is focused or non‐empty */
+.floating-label .k-input-inner:focus + span,
+.floating-label .k-input-inner:not(:placeholder-shown) + span {
+  top: -6px;
+  transform: none;
+  font-size: 12px;
+  color: #fff;
+}
+
+  
+  

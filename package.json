@@ -1,0 +1,10 @@
+{
+  "devDependencies": {
+    "daisyui": "^5.0.37"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.1.7",
+    "cally": "^0.8.0",
+    "tailwindcss": "^4.1.7"
+  }
+}

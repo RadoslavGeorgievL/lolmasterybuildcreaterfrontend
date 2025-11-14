@@ -1,0 +1,42 @@
+stages:
+  - build
+  - test
+  - remove
+
+variables:
+  DOCKER_TLS_CERTDIR: ""
+
+build:
+  stage: build
+  tags:
+    - shell
+  script:
+    - cd "C:\games\e2e-runner"
+    - docker-compose up -d --build
+    - Start-Sleep -Seconds 20
+
+test:
+  stage: test
+  tags:
+    - shell
+  script:
+    - cd "C:\games\lolmasterybuildcreaterfrontend\masterytrakerfrontend"
+    - npm install
+    - npx cypress install
+    - npx cypress run
+  needs:
+    - build
+
+remove:
+  stage: remove
+  tags:
+    - shell
+  script:
+    - cd "C:\games\e2e-runner"
+    - docker-compose down -v
+    - docker image rm -f e2e-runner-backend 
+    - docker image rm -f e2e-runner-frontend 
+    - docker image rm -f mysql:8.0 
+  needs:
+    - test
+  when: always
